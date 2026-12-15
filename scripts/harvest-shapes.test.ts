@@ -307,7 +307,7 @@ export const SECTION_SIZE = ${median(sizes)}
 export const WARM_UP_MOVES: readonly string[] = [
 ${[...warmUpMoves]
   .sort()
-  .map((m) => `  '${m.replace(/'/g, "\\'")}',`)
+  .map((m) => `  '${m.replace(/[\\']/g, '\\$&')}',`)
   .join('\n')}
 ]
 `,

@@ -114,7 +114,7 @@ describe('harvest', () => {
       if (key.split(' ').length < 2) continue
       matched.add(key)
       const counted = found.reps.length >= found.seconds.length && found.reps.length > 0
-      const fields = [`name: '${key.replace(/'/g, "\\'")}'`]
+      const fields = [`name: '${key.replace(/[\\']/g, '\\$&')}'`]
       fields.push(`prescribe: '${counted ? 'reps' : 'time'}'`)
       if (found.reps.length) fields.push(`reps: ${median(found.reps)}`)
       if (found.seconds.length) fields.push(`seconds: ${median(found.seconds)}`)

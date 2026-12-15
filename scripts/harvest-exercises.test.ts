@@ -161,7 +161,7 @@ function canonical(raw: string): string {
 }
 
 const literal = (value: unknown): string =>
-  typeof value === 'boolean' ? String(value) : `'${String(value).replace(/'/g, "\\'")}'`
+  typeof value === 'boolean' ? String(value) : `'${String(value).replace(/[\\']/g, '\\$&')}'`
 
 describe('harvest exercises', () => {
   it('writes the exercises the corpus knows and the table does not', () => {
