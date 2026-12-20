@@ -1,5 +1,6 @@
 # Ruff, for the Python in scripts/ (npm run lint). Same width and quotes as Prettier.
 line-length = 100
+extend-exclude = ["_sift"]  # sift's own runtime, not this repo's code
 
 [lint]
 extend-select = ["I"]
